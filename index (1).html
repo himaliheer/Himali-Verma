@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Himali Verma · Project Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink: #0e0e0d;
+  --paper: #f5f2eb;
+  --muted: #7a7670;
+  --accent: #1a5c42;
+  --accent-light: #e4efe9;
+  --line: rgba(14,14,13,0.12);
+  --card: #ffffff;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Header */
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 2.5rem 0 2rem;
+  animation: fadeUp 0.6s ease both;
+}
+.header-inner { display: flex; align-items: flex-start; gap: 2rem; flex-wrap: wrap; }
+.avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 24px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(26,92,66,0.25);
+}
+.header-text h1 {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.header-text .tagline { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+.header-text .bio { font-size: 14px; color: var(--ink); max-width: 580px; line-height: 1.7; margin-bottom: 12px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  font-size: 11px; padding: 3px 10px; border-radius: 20px;
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid rgba(26,92,66,0.2);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Metrics bar */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 2rem 0;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.metric {
+  background: var(--card);
+  padding: 1.1rem 1rem;
+}
+.metric .num { font-family: var(--serif); font-size: 22px; color: var(--ink); }
+.metric .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+/* Section */
+.section { margin: 2.5rem 0; animation: fadeUp 0.6s 0.15s ease both; }
+.section-label {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+
+/* Jobs */
+.job {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 10px;
+}
+.job-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.job-title { font-size: 15px; font-weight: 500; }
+.job-co { font-size: 13px; color: var(--muted); margin-top: 1px; }
+.job-date { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.job ul { padding-left: 1rem; }
+.job li { font-size: 13px; color: #333; line-height: 1.65; margin-bottom: 3px; }
+
+/* Skills */
+.skill-cloud { display: flex; flex-wrap: wrap; gap: 7px; }
+.sk {
+  font-size: 13px; padding: 5px 13px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+
+/* Certs */
+.cert-row { display: flex; align-items: center; gap: 10px; font-size: 13px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.cert-row:last-child { border-bottom: none; }
+.cdot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* Edu */
+.edu-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.edu-row:last-child { border-bottom: none; }
+.edu-deg { font-size: 14px; font-weight: 500; }
+.edu-sub { font-size: 12px; color: var(--muted); }
+.edu-yr { font-size: 12px; color: var(--muted); }
+
+/* Early career */
+.early-item { font-size: 13px; color: #444; padding: 6px 0 6px 12px; border-left: 2px solid var(--line); margin-bottom: 6px; line-height: 1.5; }
+.early-item strong { color: var(--ink); }
+
+/* AI Chat */
+.ai-widget {
+  background: var(--card);
+  border: 1.5px solid rgba(26,92,66,0.3);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 2.5rem 0;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.ai-head {
+  background: var(--accent);
+  color: white;
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 12px;
+}
+.ai-head-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #5DCAA5;
+  box-shadow: 0 0 0 3px rgba(93,202,165,0.25);
+}
+.ai-head-text { flex: 1; }
+.ai-head-title { font-size: 14px; font-weight: 500; }
+.ai-head-sub { font-size: 11px; opacity: 0.75; }
+.ai-head-badge {
+  font-size: 10px; background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 3px 8px; border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+.chat-area {
+  padding: 16px;
+  min-height: 200px;
+  max-height: 380px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.msg { max-width: 88%; font-size: 13px; line-height: 1.65; padding: 10px 13px; border-radius: 12px; }
+.msg.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: white;
+  border-radius: 12px 12px 3px 12px;
+}
+.msg.bot {
+  align-self: flex-start;
+  background: #f8f7f3;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 12px 3px;
+}
+.msg.bot .bot-lbl { font-size: 10px; font-weight: 500; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 4px; }
+.typing-dots { display: flex; gap: 4px; padding: 2px 0; align-items: center; }
+.typing-dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); animation: pulse 1.2s infinite; }
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes pulse { 0%,80%,100%{opacity:0.2;} 40%{opacity:1;} }
+.quick-row {
+  display: flex; flex-wrap: wrap; gap: 7px;
+  padding: 4px 16px 12px;
+}
+.qbtn {
+  font-size: 12px; padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(26,92,66,0.25);
+  background: var(--accent-light);
+  color: var(--accent);
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: background 0.15s;
+}
+.qbtn:hover { background: #cce3d7; }
+.input-row {
+  display: flex; gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: #faf9f5;
+}
+.input-row input {
+  flex: 1; font-size: 13px; font-family: var(--sans);
+  padding: 9px 14px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  outline: none;
+}
+.input-row input:focus { border-color: rgba(26,92,66,0.4); }
+.input-row button {
+  font-size: 13px; font-family: var(--sans);
+  padding: 9px 18px;
+  border-radius: 24px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity 0.15s;
+}
+.input-row button:hover { opacity: 0.88; }
+.ai-footer {
+  text-align: center; font-size: 11px;
+  color: var(--muted); padding: 8px 16px 12px;
+}
+
+/* Contact */
+.contact-strip {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="header-inner">
+      <div class="avatar">HV</div>
+      <div class="header-text">
+        <h1>Himali Verma</h1>
+        <p class="tagline">Project Manager &nbsp;·&nbsp; PMO & Operations Governance &nbsp;·&nbsp; ISO 9001:2015 Lead Auditor</p>
+        <p class="bio">Strategic Project and Operations Manager with 5+ years driving multi-project governance, vendor ecosystems, and cross-functional delivery across aerospace, investment services, and technology. MBA (Operations) · Six Sigma Green Belt.</p>
+        <div class="pills">
+          <span class="pill">Immediately available</span>
+          <span class="pill">Gurugram, India</span>
+          <span class="pill">Open to UAE & international roles</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="metrics">
+    <div class="metric"><div class="num">AED 1.7M</div><div class="lbl">Revenue delivered in 11 months</div></div>
+    <div class="metric"><div class="num">₹20 Cr+</div><div class="lbl">Procurement portfolio managed</div></div>
+    <div class="metric"><div class="num">70%</div><div class="lbl">Cycle time reduction via automation</div></div>
+    <div class="metric"><div class="num">25%</div><div class="lbl">Client retention improvement</div></div>
+    <div class="metric"><div class="num">35+</div><div class="lbl">Vendors managed, 100% on-time</div></div>
+  </div>
+
+  <!-- AI CHATBOT -->
+  <div class="ai-widget">
+    <div class="ai-head">
+      <div class="ai-head-dot"></div>
+      <div class="ai-head-text">
+        <div class="ai-head-title">Ask Himali's AI assistant</div>
+        <div class="ai-head-sub">Knows her full CV, experience & availability — ask anything</div>
+      </div>
+      <div class="ai-head-badge">Powered by Claude</div>
+    </div>
+    <div class="chat-area" id="chatArea">
+      <div class="msg bot">
+        <div class="bot-lbl">HIMALI'S ASSISTANT</div>
+        Hi! I know Himali's full background — her 5+ years in project management, her work in Dubai and Gurugram, her certifications, and her skills. What would you like to know?
+      </div>
+    </div>
+    <div class="quick-row">
+      <button class="qbtn" onclick="ask('What are your biggest career achievements?')">Key achievements</button>
+      <button class="qbtn" onclick="ask('What tools and software do you use?')">Tools & skills</button>
+      <button class="qbtn" onclick="ask('Are you open to relocate or work remotely?')">Availability</button>
+      <button class="qbtn" onclick="ask('Why should I hire you as a project manager?')">Why hire Himali?</button>
+      <button class="qbtn" onclick="ask('Tell me about your aerospace experience')">Aerospace background</button>
+    </div>
+    <div class="input-row">
+      <input id="userInput" type="text" placeholder="Ask about experience, skills, availability..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+      <button onclick="sendMsg()">Ask →</button>
+    </div>
+    <div class="ai-footer">Responses are generated live by Claude AI based on Himali's CV &nbsp;·&nbsp; <a href="mailto:Himaliheer@gmail.com">Contact directly</a></div>
+  </div>
+
+  <!-- Experience -->
+  <div class="section">
+    <div class="section-label">Experience</div>
+    <div class="job">
+      <div class="job-top">
+        <div>
+          <div class="job-title">Project & Operations Manager</div>
+          <div class="job-co">Coral Wealth Investment FZCO &nbsp;·&nbsp; Dubai, UAE</div>
+        </div>
+        <div class="job-date">Jan 2025 – Dec 2025</div>
+      </div>
+      <ul>
+        <li>Managed cross-border client delivery across UAE, UK & India — 1,000+ clients, 3 concurrent projects</li>
+        <li>Delivered AED 1.7M revenue within 11 months through KPI-driven program execution</li>
+        <li>Introduced Power BI dashboards improving client retention by 25% and leadership visibility</li>
+        <li>Defined project scope, milestones, risk frameworks and service governance models</li>
+        <li>Coordinated Finance, Operations and Client Servicing teams ensuring SLA adherence</li>
+        <li>Conducted weekly governance reviews and executive-level business performance reporting</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-top">
+        <div>
+          <div class="job-title">Application Manager – Operations & Procurement</div>
+          <div class="job-co">Kasstech Aerospace Pvt Ltd &nbsp;·&nbsp; Gurugram, Haryana</div>
+        </div>
+        <div class="job-date">Jan 2021 – Jan 2025</div>
+      </div>
+      <ul>
+        <li>Directed procurement & operations portfolio worth ₹20 Cr+ across aviation-grade projects</li>
+        <li>Managed 35+ vendors including 5+ government agencies with 100% on-time delivery</li>
+        <li>Reduced operational cycle time by 70% through Salesforce CRM workflow automation</li>
+        <li>Implemented and audited ISO 9001:2015 QMS as Lead Auditor (SGS certified)</li>
+        <li>Designed MIS dashboards tracking vendor KPIs and contracts ranging ₹1L – ₹10 Cr</li>
+        <li>Led cross-functional teams across procurement, engineering and supply chain</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Early career -->
+  <div class="section">
+    <div class="section-label">Early career</div>
+    <div class="early-item"><strong>Lunargistics Corp.</strong> — Research & Business Development Intern, Aerospace &nbsp;(May 2020 – Jan 2021)</div>
+    <div class="early-item"><strong>Confederation of Indian Industry (CII)</strong> — Research & Data Operations Intern &nbsp;(Aug – Sep 2020)</div>
+    <div class="early-item"><strong>Nexyzen Inc.</strong> — Marketing & Project Coordination Intern &nbsp;(May – Jul 2020)</div>
+    <div class="early-item"><strong>Arrow Aircraft</strong> — Marketing & Research Intern &nbsp;(May – Jun 2020)</div>
+  </div>
+
+  <!-- Skills -->
+  <div class="section">
+    <div class="section-label">Skills & tools</div>
+    <div class="skill-cloud">
+      <span class="sk">PMO governance</span>
+      <span class="sk">Power BI</span>
+      <span class="sk">Salesforce CRM</span>
+      <span class="sk">Vendor management</span>
+      <span class="sk">ISO 9001:2015</span>
+      <span class="sk">Six Sigma Green Belt</span>
+      <span class="sk">Risk management</span>
+      <span class="sk">Stakeholder alignment</span>
+      <span class="sk">JIRA · Trello · Asana</span>
+      <span class="sk">Claude · Copilot · Gemini</span>
+      <span class="sk">Advanced Excel & MIS</span>
+      <span class="sk">MS Project</span>
+      <span class="sk">SharePoint</span>
+      <span class="sk">Cross-functional delivery</span>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div class="section">
+    <div class="section-label">Certifications</div>
+    <div class="cert-row"><div class="cdot"></div>ISO 9001:2015 Lead Auditor – SGS Certified</div>
+    <div class="cert-row"><div class="cdot"></div>Six Sigma Green Belt</div>
+    <div class="cert-row"><div class="cdot"></div>MicroMasters in Business Management – IIMBx</div>
+    <div class="cert-row"><div class="cdot"></div>Harvard Digital Strategy & AI Tools</div>
+    <div class="cert-row"><div class="cdot"></div>IELTS Band 7.5 (English Proficiency)</div>
+  </div>
+
+  <!-- Education -->
+  <div class="section">
+    <div class="section-label">Education</div>
+    <div class="edu-row">
+      <div><div class="edu-deg">MBA – Operations Management</div><div class="edu-sub">IMT Dubai</div></div>
+      <div class="edu-yr">2023 – 2024</div>
+    </div>
+    <div class="edu-row">
+      <div><div class="edu-deg">B.Tech – Aerospace Engineering (Avionics)</div><div class="edu-sub">UPES Dehradun</div></div>
+      <div class="edu-yr">2017 – 2021</div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="section">
+    <div class="section-label">Contact</div>
+    <div class="contact-strip">
+      <span><a href="mailto:Himaliheer@gmail.com">Himaliheer@gmail.com</a></span>
+      <span>+91 99712 90598</span>
+      <span>Gurugram, Haryana, India</span>
+      <span><a href="https://www.linkedin.com/in/himaliverma/" target="_blank">LinkedIn ↗</a></span>
+    </div>
+  </div>
+
+  <footer>© 2026 Himali Verma &nbsp;·&nbsp; Built with GitHub Pages + Claude AI</footer>
+
+</div>
+
+<script>
+const SYSTEM = `You are an AI assistant embedded on Himali Verma's professional portfolio website. You represent her warmly and professionally, answering recruiter and hiring manager questions based strictly on her CV.
+
+CV DETAILS:
+Name: Himali Verma
+Location: Gurugram, Haryana, India
+Email: Himaliheer@gmail.com
+Availability: Immediately available, open to UAE and international roles
+
+EXPERIENCE:
+1. Project & Operations Manager, Coral Wealth Investment FZCO, Dubai UAE (Jan 2025 – Dec 2025)
+   - Managed cross-border client delivery across UAE, UK, India — 1,000+ clients, 3 projects
+   - Delivered AED 1.7M revenue in 11 months through KPI-driven execution
+   - Power BI dashboards improved client retention by 25%
+   - Coordinated Finance, Operations, Client Servicing teams, SLA adherence
+   - Weekly governance reviews and executive reporting
+
+2. Application Manager – Operations & Procurement, Kasstech Aerospace Pvt Ltd, Gurugram (Jan 2021 – Jan 2025)
+   - Directed ₹20 Cr+ procurement & operations portfolio across aviation-grade projects
+   - Managed 35+ vendors (5+ government agencies), 100% on-time delivery
+   - Reduced operational cycle time by 70% via Salesforce CRM automation
+   - Implemented and audited ISO 9001:2015 QMS as Lead Auditor
+   - Designed MIS dashboards tracking vendor KPIs and contracts ₹1L–₹10 Cr
+
+EARLY CAREER: Lunargistics Corp (Aerospace research intern), CII (data ops intern), Nexyzen Inc (marketing & project coordination), Arrow Aircraft (marketing intern) — all 2020
+
+EDUCATION: MBA Operations Management, IMT Dubai (2023-2024); B.Tech Aerospace Engineering (Avionics), UPES Dehradun (2017-2021)
+
+CERTIFICATIONS: ISO 9001:2015 Lead Auditor (SGS), Six Sigma Green Belt, MicroMasters Business Management (IIMBx), Harvard Digital Strategy & AI Tools, IELTS Band 7.5
+
+SKILLS: PMO governance, Power BI, Salesforce CRM, Vendor management, ISO 9001, Six Sigma, Risk management, Stakeholder alignment, JIRA/Trello/Asana, AI tools (Claude/Copilot/Gemini), Advanced Excel, MS Project, SharePoint
+
+TONE: Answer concisely in 3-5 sentences. Speak in first person as Himali. Be confident, warm, and specific. Never invent facts beyond what is listed above. If asked something outside her CV, politely say you can connect them directly with Himali via email.`;
+
+const history = [];
+
+async function ask(q) {
+  document.getElementById('userInput').value = q;
+  sendMsg();
+}
+
+async function sendMsg() {
+  const input = document.getElementById('userInput');
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+
+  const area = document.getElementById('chatArea');
+
+  const uDiv = document.createElement('div');
+  uDiv.className = 'msg user';
+  uDiv.textContent = q;
+  area.appendChild(uDiv);
+
+  const botDiv = document.createElement('div');
+  botDiv.className = 'msg bot';
+  botDiv.innerHTML = '<div class="bot-lbl">HIMALI\'S ASSISTANT</div><div class="typing-dots"><span></span><span></span><span></span></div>';
+  area.appendChild(botDiv);
+  area.scrollTop = area.scrollHeight;
+
+  history.push({ role: 'user', content: q });
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM,
+        messages: history
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Sorry, I could not get a response. Please email Himaliheer@gmail.com directly.';
+    history.push({ role: 'assistant', content: reply });
+    botDiv.innerHTML = '<div class="bot-lbl">HIMALI\'S ASSISTANT</div>' + reply;
+  } catch (e) {
+    botDiv.innerHTML = '<div class="bot-lbl">HIMALI\'S ASSISTANT</div>Sorry, something went wrong. Please reach out to Himali directly at <a href="mailto:Himaliheer@gmail.com">Himaliheer@gmail.com</a>.';
+  }
+  area.scrollTop = area.scrollHeight;
+}
+</script>
+</body>
+</html>
